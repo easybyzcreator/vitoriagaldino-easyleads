@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "Representative": {
+      "title": "Representative",
+      "description": "Data of the sales representative",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "registrationDate": { "type": "string", "format": "date" },
+        "fullName": { "type": "string" },
+        "cpf": { "type": "string" },
+        "address": { "type": "string" },
+        "birthDate": { "type": "string", "format": "date" },
+        "pixKey": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "email": { "type": "string", "format": "email" }
+      },
+      "required": ["uid", "fullName", "email"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Customer or Lead data",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "representativeId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "companyName": { "type": "string" },
+        "instagram": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "site": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "address": { "type": "string" },
+        "planType": { "type": "string", "enum": ["mensal", "anual"] },
+        "installmentValue": { "type": "number" },
+        "dueDate": { "type": "string" },
+        "contractDate": { "type": "string" },
+        "observations": { "type": "string" },
+        "status": { "type": "string", "enum": ["Novo lead", "Mensagem enviada", "Aguardando resposta", "Em negociação", "Pediu reuniao com a Pati", "Fechado"] },
+        "nextActionDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientName", "representativeId", "status"]
+    },
+    "Commission": {
+      "title": "Commission",
+      "description": "Commission records",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "representativeId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "currency": { "type": "string", "enum": ["BRL", "USD"] },
+        "commissionValue": { "type": "number" },
+        "installmentValue": { "type": "number" },
+        "paymentDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pendente", "Pago", "Cancelado"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["representativeId", "commissionValue", "status"]
+    }
+  },
+  "firestore": {
+    "/representatives/{repId}": {
+      "schema": "Representative",
+      "description": "Representative profile data"
+    },
+    "/clients/{clientId}": {
+      "schema": "Client",
+      "description": "Client/Lead records"
+    },
+    "/commissions/{commissionId}": {
+      "schema": "Commission",
+      "description": "Commission records"
+    }
+  }
+}

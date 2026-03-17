@@ -1,0 +1,17 @@
+{
+  "name": "EASY LEADS",
+  "short_name": "EASY LEADS",
+  "description": "Gestão de representantes, clientes e comissões.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A1E29",
+  "theme_color": "#00E6A8",
+  "icons": [
+    {
+      "src": "https://i.ibb.co/vxyvQqwB/patitour-2026-03-10-T173311-633.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
